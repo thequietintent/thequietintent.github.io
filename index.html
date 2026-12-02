@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Quiet Intent | Slow Your Mind · What I use</title>
+  <meta name="description" content="Simple tools for your body, mind and nervous system. What I actually use, chosen with intent.">
+  <meta name="theme-color" content="#566268">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141a15; --text: #f4f0ea; --muted: rgba(244,240,234,.7); --line: rgba(244,240,234,.16);
+      --glass: rgba(244,240,234,.06); --amber: #d2ab72; --rose: #cfa097; --ease: cubic-bezier(.22,.8,.24,1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    button { font: inherit; color: inherit; }
+
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 50; background: linear-gradient(90deg, var(--rose), var(--amber)); transform-origin: 0 50%; transform: scaleX(0); opacity: .9; }
+
+    /* ===== HERO ===== */
+    .hero { position: relative; min-height: 78vh; min-height: 78svh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 64px 24px 170px; overflow: hidden; isolation: isolate; }
+    .layer { position: absolute; left: -6%; width: 112%; will-change: transform; pointer-events: none; }
+    .sky { inset: 0; top: -10%; height: 120%; z-index: -6; background: url("assets/hero.jpg") center / cover no-repeat, radial-gradient(520px 360px at 50% 58%, rgba(236,224,200,.85) 0%, rgba(236,224,200,0) 70%), linear-gradient(to bottom, #55626a 0%, #8e999d 36%, #c8c0b0 64%, #7d8a80 100%); }
+    .glow { top: 30%; height: 60%; z-index: -5; background: radial-gradient(closest-side, rgba(255,236,200,.55), rgba(255,236,200,0)); animation: breathe 9s ease-in-out infinite alternate; }
+    @keyframes breathe { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+    .mist { height: 38%; bottom: 8%; z-index: -3; background: radial-gradient(40% 60% at 20% 50%, rgba(240,234,222,.55), transparent 70%), radial-gradient(35% 55% at 62% 40%, rgba(240,234,222,.45), transparent 70%), radial-gradient(30% 50% at 92% 60%, rgba(240,234,222,.5), transparent 70%); filter: blur(14px); }
+    .mist.m1 { animation: driftA 38s linear infinite alternate; }
+    .mist.m2 { bottom: 2%; height: 30%; z-index: -1; opacity: .8; animation: driftB 52s linear infinite alternate; }
+    @keyframes driftA { from { translate: -5% 0; } to { translate: 5% 0; } }
+    @keyframes driftB { from { translate: 6% 0; } to { translate: -6% 0; } }
+    .tl { bottom: 0; height: 46%; }
+    .tl.far { z-index: -4; } .tl.mid { z-index: -2; } .tl.near { z-index: 0; }
+    .tl svg { width: 100%; height: 100%; display: block; }
+    .tl.near svg, .tl.mid svg { transform-origin: 50% 100%; animation: sway 11s ease-in-out infinite alternate; }
+    .tl.mid svg { animation-duration: 15s; animation-direction: alternate-reverse; }
+    @keyframes sway { from { transform: skewX(-.35deg); } to { transform: skewX(.35deg); } }
+    #motes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(20,26,21,0) 58%, rgba(20,26,21,.75) 88%, var(--bg) 100%); }
+    .hero-inner { position: relative; z-index: 3; max-width: 520px; will-change: transform, opacity; }
+    .logo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 22px; box-shadow: 0 0 0 1px rgba(244,240,234,.4), 0 10px 30px rgba(0,0,0,.25); animation: rise 1.2s var(--ease) both; }
+    .eyebrow { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: #fff; font-weight: 500; text-shadow: 0 1px 12px rgba(0,0,0,.35); animation: rise 1.2s .12s var(--ease) both; }
+    .hl { display: inline-block; background: rgba(30,24,20,.5); color: #fff; padding: .16em .55em; line-height: 1.9; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    h1 { margin-top: 22px; font-size: 21px; letter-spacing: .26em; text-transform: uppercase; font-weight: 700; }
+    h1 .hl { animation: rise 1.3s var(--ease) both; } h1 .hl:nth-child(1) { animation-delay: .28s; } h1 .hl:nth-child(3) { animation-delay: .42s; }
+    .lede-wrap { margin-top: 26px; animation: rise 1.3s .6s var(--ease) both; }
+    .lede { max-width: 290px; text-wrap: balance; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; background: rgba(30,24,20,.5); color: #fff; display: inline-block; padding: .5em .9em; line-height: 1.8; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    .cue { position: absolute; z-index: 3; bottom: 26px; left: 50%; translate: -50% 0; width: 1px; height: 46px; background: linear-gradient(to bottom, rgba(244,240,234,0), rgba(244,240,234,.8)); animation: cue 2.4s ease-in-out infinite; }
+    @keyframes cue { 0%,100% { opacity: .2; transform: scaleY(.5); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); transform-origin: top; } }
+
+    /* ===== CONTENT ===== */
+    main { max-width: 600px; margin: 0 auto; padding: 0 22px 56px; position: relative; }
+    .reveal { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(5px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; filter: none; }
+    .intro { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.5; text-align: center; margin: -6px 0 26px; }
+    .disclosure { border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0 0 30px; font-size: 12.5px; color: var(--muted); background: var(--glass); }
+    .disclosure strong { color: var(--text); letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; font-weight: 700; }
+    .hint { text-align: center; font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: -8px 0 22px; }
+
+    /* ===== KATEGORIER (bildtiles som fäller ut produkter) ===== */
+    .cat { --x: 50%; --y: 50%; --bx: 0px; --by: 0px; --img: none; position: relative; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 28px; background: rgba(244,240,234,.04); overflow: hidden; transition: border-color .5s ease, box-shadow .6s var(--ease); }
+    .cat.open { border-color: rgba(210,171,114,.45); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+    .cat-head { position: relative; display: block; width: 100%; height: 220px; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; isolation: isolate; overflow: hidden; transition: height .85s var(--ease); -webkit-tap-highlight-color: transparent; }
+    .cat.open .cat-head { height: 124px; }
+    .cat-head:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; border-radius: 28px; }
+    .cat-bg { position: absolute; inset: -9%; z-index: -3; background: var(--img), radial-gradient(60% 80% at 78% 18%, var(--glow), transparent 62%), linear-gradient(135deg, var(--c1), var(--c2)); background-size: cover; background-position: center; transform: translate3d(var(--bx), var(--by), 0) scale(1.02); filter: brightness(.82) saturate(.95); transition: transform 1.3s var(--ease), filter .7s ease; }
+    .cat-bg::after { content: ""; position: absolute; width: 44%; aspect-ratio: 1; right: 8%; top: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,246,225,.42), transparent); filter: blur(8px); animation: orb 13s ease-in-out infinite alternate; }
+    @keyframes orb { from { transform: translate(-6%, 4%) scale(.9); } to { transform: translate(6%, -6%) scale(1.1); } }
+    .cat-shade { position: absolute; inset: 0; z-index: -2; background: radial-gradient(260px circle at var(--x) var(--y), rgba(255,240,210,.2), transparent 70%), linear-gradient(to top, rgba(10,8,6,.82), rgba(10,8,6,.15) 62%, rgba(10,8,6,.12)); transition: opacity .5s ease; }
+    .cat-text { position: absolute; left: 24px; bottom: 22px; right: 120px; display: block; }
+    .cat-kicker { display: block; font-size: 10.5px; letter-spacing: .36em; color: var(--amber); font-weight: 500; }
+    .cat-title { display: block; margin-top: 6px; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #fff; transition: letter-spacing .7s var(--ease), transform .7s var(--ease); }
+    .cat-sub { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.75); transition: opacity .5s ease, transform .6s var(--ease); }
+    .cat-plus { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(20,16,12,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .7s var(--ease), background .4s ease, border-color .4s ease; }
+    .cat-plus::before, .cat-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px; background: #fff; }
+    .cat-plus::after { transform: rotate(90deg); }
+    .cat.open .cat-plus { transform: rotate(135deg); background: var(--amber); border-color: var(--amber); }
+    .cat.open .cat-plus::before, .cat.open .cat-plus::after { background: #1b1410; }
+
+    /* små produktbilder som kikar fram i tilen */
+    .peek { position: absolute; right: 22px; bottom: 20px; width: 110px; height: 80px; pointer-events: none; transition: opacity .5s ease, transform .7s var(--ease); }
+    .cat.open .peek { opacity: 0; transform: translateY(16px); }
+    .pk { z-index: calc(4 - var(--k)); position: absolute; right: calc(var(--k) * 20px); bottom: 0; width: 50px; height: 64px; border-radius: 11px; background: linear-gradient(#f4f0ea, #e0d6c6); box-shadow: 0 12px 26px -8px rgba(0,0,0,.7); overflow: hidden; display: grid; place-items: center; transform-origin: 50% 100%; transform: rotate(calc((var(--k) - 1) * 8deg)); transition: transform .8s var(--ease); }
+    .pk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 5px; mix-blend-mode: multiply; }
+    .pk:not(.has-img)::after { content: attr(data-label); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 26px; color: #9a8363; }
+    .media:not(.has-img)::after { content: attr(data-label); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.2; text-align: center; color: #9a8363; max-width: 78%; padding: 0 6px; }
+
+    @media (hover: hover) {
+      .cat:not(.open) .cat-head:hover .cat-bg { transform: translate3d(var(--bx), var(--by), 0) scale(1.1); filter: brightness(1.02) saturate(1.1); }
+      .cat:not(.open) .cat-head:hover .cat-title { letter-spacing: .28em; transform: translateY(-4px); }
+      .cat:not(.open) .cat-head:hover .cat-plus { transform: rotate(90deg) scale(1.1); background: rgba(255,255,255,.2); border-color: #fff; }
+      .cat:not(.open) .cat-head:hover .pk { transform: translate(calc(var(--k) * -34px), calc(var(--k) * -6px)) rotate(calc((var(--k) - 1) * 13deg - 5deg)); }
+      .cat:not(.open) .cat-head:hover { box-shadow: inset 0 0 0 1px rgba(210,171,114,.5); }
+    }
+    .cat-head:active .cat-bg { transform: translate3d(var(--bx), var(--by), 0) scale(1.06); }
+
+    /* utfällningen */
+    .cat-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .85s var(--ease); }
+    .cat.open .cat-body { grid-template-rows: 1fr; }
+    .cat-body-inner { min-height: 0; overflow: hidden; position: relative; }
+    .deck { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 22px 24px 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .deck::-webkit-scrollbar { display: none; }
+    .card { flex: 0 0 min(76%, 290px); scroll-snap-align: center; display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 22px; padding: 12px 12px 18px; background: rgba(244,240,234,.06);
+      opacity: 0; transform: translate3d(80px, 12px, 0) rotate(6deg) scale(.9); transform-origin: 0 100%;
+      transition: opacity .7s var(--ease), transform 1s var(--ease), border-color .3s ease, box-shadow .4s ease; transition-delay: calc(var(--i, 0) * 110ms + 260ms); }
+    .cat.open .card { opacity: 1; transform: none; }
+    .card:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    @media (hover: hover) { .cat.open .card:hover { transition-delay: 0s; transform: translateY(-5px); border-color: rgba(210,171,114,.6); box-shadow: 0 26px 40px -26px rgba(0,0,0,.8); } }
+    .media { position: relative; aspect-ratio: 1 / 1; border-radius: 15px; background: linear-gradient(160deg, #f6f1e8, #e2d8c8); display: grid; place-items: center; overflow: hidden; }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14px; mix-blend-mode: multiply; transition: transform .8s var(--ease); }
+    .card:hover .media img { transform: scale(1.06); }
+    .info { padding: 16px 8px 0; }
+    .info h3 { font-size: 13.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; line-height: 1.5; }
+    .info p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
+    .go { position: relative; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; padding-bottom: 4px; white-space: nowrap; }
+    .go::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: var(--amber); }
+    .go i { display: inline-block; font-style: normal; margin-left: 8px; transition: transform .4s var(--ease); }
+    .card:hover .go i { transform: translateX(5px); }
+    .tag { font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+    .arrows { display: none; }
+    @media (hover: hover) {
+      .arrows { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .5s ease .7s; }
+      .cat.open .arrows { opacity: 1; }
+      .arr { position: absolute; top: calc(50% - 20px); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,16,12,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; pointer-events: auto; transition: border-color .3s, background .3s; }
+      .arr:first-child { left: 8px; } .arr:last-child { right: 8px; }
+      .arr:hover { border-color: var(--amber); background: rgba(210,171,114,.2); }
+    }
+    .ripple { position: absolute; border-radius: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: rgba(255,240,210,.35); pointer-events: none; animation: ripple .8s ease-out forwards; }
+    @keyframes ripple { to { transform: scale(46); opacity: 0; } }
+
+    footer { text-align: center; margin-top: 56px; font-size: 12px; color: var(--muted); }
+    footer a { color: var(--text); text-decoration: none; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: border-color .3s; }
+    footer a:hover { border-color: var(--amber); }
+    footer p + p { margin-top: 12px; } .small { font-size: 11.5px; line-height: 1.6; }
+
+    @media (min-width: 640px) { h1 { font-size: 26px; } .cat-head { height: 250px; } .cat.open .cat-head { height: 140px; } .cat-title { font-size: 24px; } .card { flex-basis: 290px; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+      .reveal { opacity: 1; transform: none; filter: none; }
+      #motes, .cue { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="hero" id="hero">
+    <div class="layer sky" data-depth="0.38"></div>
+    <div class="layer glow" data-depth="0.34"></div>
+    <div class="layer tl far" data-depth="0.26"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M252.0,150.9 L260.0,181.8 L244.1,181.8 Z M252.0,164.4 L262.1,195.2 L241.9,195.2 Z M252.0,177.8 L264.3,208.7 L239.7,208.7 Z M252.0,191.3 L266.5,222.1 L237.6,222.1 Z M252.0,204.7 L268.6,235.5 L235.4,235.5 Z M250.5,222.1 h3 v9.9 h-3 Z M526.8,155.7 L534.3,184.6 L519.3,184.6 Z M526.8,168.3 L536.3,197.3 L517.3,197.3 Z M526.8,180.9 L538.3,209.9 L515.2,209.9 Z M526.8,193.6 L540.4,222.6 L513.2,222.6 Z M526.8,206.2 L542.4,235.2 L511.2,235.2 Z M525.3,222.6 h3 v9.4 h-3 Z M430.1,138.1 L439.4,173.9 L420.9,173.9 Z M430.1,153.7 L441.9,189.5 L418.4,189.5 Z M430.1,169.3 L444.4,205.2 L415.9,205.2 Z M430.1,184.9 L446.9,220.8 L413.3,220.8 Z M430.1,200.6 L449.4,236.4 L410.8,236.4 Z M428.6,220.8 h3 v11.2 h-3 Z M28.7,129.6 L38.8,168.7 L18.6,168.7 Z M28.7,146.6 L41.6,185.8 L15.9,185.8 Z M28.7,163.7 L44.3,202.9 L13.1,202.9 Z M28.7,180.8 L47.1,220.0 L10.4,220.0 Z M28.7,197.9 L49.8,237.0 L7.6,237.0 Z M27.2,220.0 h3 v12.0 h-3 Z M11.5,134.0 L21.2,171.4 L1.8,171.4 Z M11.5,150.3 L23.8,187.8 L-0.8,187.8 Z M11.5,166.6 L26.4,204.1 L-3.4,204.1 Z M11.5,183.0 L29.0,220.4 L-6.0,220.4 Z M11.5,199.3 L31.7,236.7 L-8.7,236.7 Z M10.0,220.4 h3 v11.6 h-3 Z M38.7,154.6 L46.3,184.0 L31.1,184.0 Z M38.7,167.4 L48.3,196.8 L29.0,196.8 Z M38.7,180.2 L50.4,209.6 L27.0,209.6 Z M38.7,193.0 L52.5,222.5 L24.9,222.5 Z M38.7,205.9 L54.5,235.3 L22.8,235.3 Z M37.2,222.5 h3 v9.5 h-3 Z M336.6,110.4 L348.7,157.0 L324.5,157.0 Z M336.6,130.7 L351.9,177.4 L321.3,177.4 Z M336.6,151.1 L355.2,197.7 L318.0,197.7 Z M336.6,171.4 L358.4,218.0 L314.7,218.0 Z M336.6,191.7 L361.7,238.4 L311.5,238.4 Z M335.1,218.0 h3 v14.0 h-3 Z M84.0,146.6 L92.4,179.1 L75.6,179.1 Z M84.0,160.8 L94.7,193.3 L73.3,193.3 Z M84.0,175.0 L97.0,207.5 L71.0,207.5 Z M84.0,189.1 L99.2,221.7 L68.8,221.7 Z M84.0,203.3 L101.5,235.8 L66.5,235.8 Z M82.5,221.7 h3 v10.3 h-3 Z M507.0,103.1 L519.8,152.6 L494.3,152.6 Z M507.0,124.7 L523.3,174.2 L490.8,174.2 Z M507.0,146.3 L526.8,195.7 L487.3,195.7 Z M507.0,167.8 L530.2,217.3 L483.9,217.3 Z M507.0,189.4 L533.7,238.9 L480.4,238.9 Z M505.5,217.3 h3 v14.7 h-3 Z M464.8,136.2 L474.2,172.8 L455.3,172.8 Z M464.8,152.1 L476.8,188.7 L452.8,188.7 Z M464.8,168.1 L479.3,204.7 L450.2,204.7 Z M464.8,184.0 L481.9,220.6 L447.6,220.6 Z M464.8,200.0 L484.5,236.6 L445.1,236.6 Z M463.3,220.6 h3 v11.4 h-3 Z M800.1,157.2 L807.4,185.6 L792.7,185.6 Z M800.1,169.6 L809.4,198.0 L790.7,198.0 Z M800.1,182.0 L811.4,210.3 L788.7,210.3 Z M800.1,194.3 L813.4,222.7 L786.8,222.7 Z M800.1,206.7 L815.3,235.1 L784.8,235.1 Z M798.6,222.7 h3 v9.3 h-3 Z M701.1,142.6 L709.9,176.7 L692.3,176.7 Z M701.1,157.5 L712.3,191.6 L689.9,191.6 Z M701.1,172.3 L714.7,206.4 L687.5,206.4 Z M701.1,187.2 L717.1,221.3 L685.1,221.3 Z M701.1,202.0 L719.5,236.1 L682.8,236.1 Z M699.6,221.3 h3 v10.7 h-3 Z M101.2,152.9 L108.9,183.0 L93.4,183.0 Z M101.2,166.0 L111.0,196.1 L91.3,196.1 Z M101.2,179.1 L113.2,209.2 L89.2,209.2 Z M101.2,192.2 L115.3,222.3 L87.1,222.3 Z M101.2,205.3 L117.4,235.4 L85.0,235.4 Z M99.7,222.3 h3 v9.7 h-3 Z M239.1,111.0 L251.1,157.4 L227.1,157.4 Z M239.1,131.3 L254.4,177.7 L223.9,177.7 Z M239.1,151.5 L257.6,197.9 L220.6,197.9 Z M239.1,171.7 L260.9,218.1 L217.4,218.1 Z M239.1,191.9 L264.1,238.3 L214.1,238.3 Z M237.6,218.1 h3 v13.9 h-3 Z M131.8,125.1 L142.4,166.0 L121.2,166.0 Z M131.8,142.9 L145.2,183.8 L118.4,183.8 Z M131.8,160.8 L148.1,201.7 L115.5,201.7 Z M131.8,178.6 L151.0,219.5 L112.6,219.5 Z M131.8,196.4 L153.8,237.3 L109.8,237.3 Z M130.3,219.5 h3 v12.5 h-3 Z M516.7,137.7 L526.0,173.7 L507.4,173.7 Z M516.7,153.4 L528.5,189.4 L504.9,189.4 Z M516.7,169.1 L531.0,205.1 L502.3,205.1 Z M516.7,184.8 L533.6,220.8 L499.8,220.8 Z M516.7,200.4 L536.1,236.5 L497.3,236.5 Z M515.2,220.8 h3 v11.2 h-3 Z M440.1,156.2 L447.5,185.0 L432.7,185.0 Z M440.1,168.8 L449.6,197.5 L430.7,197.5 Z M440.1,181.3 L451.6,210.1 L428.6,210.1 Z M440.1,193.9 L453.6,222.6 L426.6,222.6 Z M440.1,206.4 L455.6,235.2 L424.6,235.2 Z M438.6,222.6 h3 v9.4 h-3 Z M30.1,147.6 L38.4,179.8 L21.8,179.8 Z M30.1,161.6 L40.6,193.8 L19.5,193.8 Z M30.1,175.6 L42.9,207.8 L17.3,207.8 Z M30.1,189.6 L45.1,221.8 L15.0,221.8 Z M30.1,203.6 L47.4,235.8 L12.8,235.8 Z M28.6,221.8 h3 v10.2 h-3 Z M551.5,134.3 L561.2,171.7 L541.9,171.7 Z M551.5,150.6 L563.8,187.9 L539.3,187.9 Z M551.5,166.9 L566.4,204.2 L536.7,204.2 Z M551.5,183.1 L569.0,220.4 L534.1,220.4 Z M551.5,199.4 L571.6,236.7 L531.4,236.7 Z M550.0,220.4 h3 v11.6 h-3 Z M243.9,124.9 L254.5,165.9 L233.3,165.9 Z M243.9,142.7 L257.4,183.7 L230.4,183.7 Z M243.9,160.6 L260.2,201.6 L227.5,201.6 Z M243.9,178.5 L263.1,219.5 L224.7,219.5 Z M243.9,196.4 L266.0,237.4 L221.8,237.4 Z M242.4,219.5 h3 v12.5 h-3 Z M360.7,142.0 L369.5,176.3 L351.8,176.3 Z M360.7,157.0 L371.9,191.3 L349.4,191.3 Z M360.7,171.9 L374.3,206.2 L347.0,206.2 Z M360.7,186.9 L376.7,221.2 L344.6,221.2 Z M360.7,201.8 L379.2,236.2 L342.2,236.2 Z M359.2,221.2 h3 v10.8 h-3 Z M647.3,118.1 L658.6,161.7 L636.0,161.7 Z M647.3,137.1 L661.6,180.7 L632.9,180.7 Z M647.3,156.1 L664.7,199.8 L629.9,199.8 Z M647.3,175.1 L667.7,218.8 L626.8,218.8 Z M647.3,194.2 L670.8,237.8 L623.8,237.8 Z M645.8,218.8 h3 v13.2 h-3 Z M185.0,125.5 L195.6,166.3 L174.5,166.3 Z M185.0,143.3 L198.4,184.0 L171.7,184.0 Z M185.0,161.1 L201.3,201.8 L168.8,201.8 Z M185.0,178.8 L204.1,219.6 L166.0,219.6 Z M185.0,196.6 L207.0,237.3 L163.1,237.3 Z M183.5,219.6 h3 v12.4 h-3 Z M421.2,107.5 L433.5,155.3 L408.8,155.3 Z M421.2,128.3 L436.9,176.1 L405.5,176.1 Z M421.2,149.1 L440.2,196.9 L402.1,196.9 Z M421.2,170.0 L443.5,217.7 L398.8,217.7 Z M421.2,190.8 L446.9,238.6 L395.4,238.6 Z M419.7,217.7 h3 v14.3 h-3 Z M592.7,142.7 L601.5,176.8 L583.9,176.8 Z M592.7,157.6 L603.9,191.6 L581.6,191.6 Z M592.7,172.4 L606.3,206.4 L579.2,206.4 Z M592.7,187.2 L608.7,221.3 L576.8,221.3 Z M592.7,202.1 L611.1,236.1 L574.4,236.1 Z M591.2,221.3 h3 v10.7 h-3 Z M803.3,152.9 L811.1,183.0 L795.6,183.0 Z M803.3,166.0 L813.2,196.1 L793.5,196.1 Z M803.3,179.1 L815.3,209.2 L791.4,209.2 Z M803.3,192.2 L817.4,222.3 L789.3,222.3 Z M803.3,205.3 L819.5,235.4 L787.2,235.4 Z M801.8,222.3 h3 v9.7 h-3 Z M331.2,114.6 L342.9,159.6 L319.6,159.6 Z M331.2,134.2 L346.0,179.2 L316.4,179.2 Z M331.2,153.8 L349.2,198.8 L313.3,198.8 Z M331.2,173.4 L352.3,218.5 L310.1,218.5 Z M331.2,193.1 L355.5,238.1 L307.0,238.1 Z M329.7,218.5 h3 v13.5 h-3 Z M107.7,130.7 L117.7,169.4 L97.7,169.4 Z M107.7,147.5 L120.4,186.3 L94.9,186.3 Z M107.7,164.4 L123.1,203.2 L92.2,203.2 Z M107.7,181.3 L125.8,220.1 L89.5,220.1 Z M107.7,198.2 L128.5,237.0 L86.8,237.0 Z M106.2,220.1 h3 v11.9 h-3 Z M12.9,119.9 L24.0,162.8 L1.8,162.8 Z M12.9,138.6 L27.0,181.6 L-1.2,181.6 Z M12.9,157.3 L30.0,200.3 L-4.2,200.3 Z M12.9,176.1 L33.0,219.0 L-7.2,219.0 Z M12.9,194.8 L36.1,237.7 L-10.2,237.7 Z M11.4,219.0 h3 v13.0 h-3 Z M622.2,125.6 L632.8,166.3 L611.7,166.3 Z M622.2,143.4 L635.6,184.1 L608.9,184.1 Z M622.2,161.1 L638.5,201.8 L606.0,201.8 Z M622.2,178.9 L641.3,219.6 L603.2,219.6 Z M622.2,196.6 L644.2,237.3 L600.3,237.3 Z M620.7,219.6 h3 v12.4 h-3 Z M715.4,141.2 L724.4,175.8 L706.4,175.8 Z M715.4,156.3 L726.8,190.9 L704.0,190.9 Z M715.4,171.4 L729.2,206.0 L701.6,206.0 Z M715.4,186.5 L731.6,221.1 L699.2,221.1 Z M715.4,201.6 L734.1,236.2 L696.7,236.2 Z M713.9,221.1 h3 v10.9 h-3 Z M564.0,124.3 L574.7,165.5 L553.4,165.5 Z M564.0,142.3 L577.6,183.5 L550.5,183.5 Z M564.0,160.3 L580.5,201.5 L547.6,201.5 Z M564.0,178.2 L583.4,219.4 L544.7,219.4 Z M564.0,196.2 L586.2,237.4 L541.9,237.4 Z M562.5,219.4 h3 v12.6 h-3 Z M467.1,132.6 L476.9,170.6 L457.3,170.6 Z M467.1,149.2 L479.6,187.2 L454.6,187.2 Z M467.1,165.7 L482.2,203.7 L452.0,203.7 Z M467.1,182.3 L484.9,220.3 L449.3,220.3 Z M467.1,198.8 L487.6,236.8 L446.7,236.8 Z M465.6,220.3 h3 v11.7 h-3 Z M685.6,103.3 L698.3,152.7 L672.8,152.7 Z M685.6,124.9 L701.8,174.3 L669.3,174.3 Z M685.6,146.4 L705.3,195.8 L665.9,195.8 Z M685.6,167.9 L708.7,217.3 L662.4,217.3 Z M685.6,189.5 L712.2,238.9 L659.0,238.9 Z M684.1,217.3 h3 v14.7 h-3 Z" fill="#66766f" opacity="0.6"/></svg></div>
+    <div class="layer mist m1" data-depth="0.2"></div>
+    <div class="layer tl mid" data-depth="0.14"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M378.2,106.9 L393.9,170.5 L362.6,170.5 Z M378.2,134.6 L398.1,198.2 L358.3,198.2 Z M378.2,162.3 L402.4,226.0 L354.1,226.0 Z M378.2,190.1 L406.6,253.7 L349.9,253.7 Z M378.2,217.8 L410.9,281.4 L345.6,281.4 Z M376.7,253.7 h3 v18.3 h-3 Z M31.0,103.9 L46.9,168.7 L15.0,168.7 Z M31.0,132.1 L51.2,196.9 L10.7,196.9 Z M31.0,160.4 L55.5,225.1 L6.4,225.1 Z M31.0,188.6 L59.9,253.4 L2.1,253.4 Z M31.0,216.8 L64.2,281.6 L-2.3,281.6 Z M29.5,253.4 h3 v18.6 h-3 Z M523.6,80.6 L541.8,154.4 L505.4,154.4 Z M523.6,112.8 L546.7,186.6 L500.5,186.6 Z M523.6,145.0 L551.6,218.8 L495.5,218.8 Z M523.6,177.2 L556.6,251.1 L490.6,251.1 Z M523.6,209.4 L561.5,283.3 L485.7,283.3 Z M522.1,251.1 h3 v20.9 h-3 Z M670.4,137.2 L683.2,189.0 L657.7,189.0 Z M670.4,159.8 L686.6,211.6 L654.2,211.6 Z M670.4,182.4 L690.1,234.2 L650.8,234.2 Z M670.4,204.9 L693.5,256.7 L647.3,256.7 Z M670.4,227.5 L697.0,279.3 L643.9,279.3 Z M668.9,256.7 h3 v15.3 h-3 Z M304.1,106.5 L319.8,170.3 L288.4,170.3 Z M304.1,134.3 L324.0,198.1 L284.1,198.1 Z M304.1,162.1 L328.3,225.9 L279.9,225.9 Z M304.1,189.9 L332.5,253.7 L275.6,253.7 Z M304.1,217.7 L336.8,281.4 L271.4,281.4 Z M302.6,253.7 h3 v18.3 h-3 Z M-1.0,123.1 L13.1,180.4 L-15.2,180.4 Z M-1.0,148.0 L16.9,205.3 L-19.0,205.3 Z M-1.0,173.0 L20.7,230.3 L-22.8,230.3 Z M-1.0,198.0 L24.5,255.3 L-26.6,255.3 Z M-1.0,223.0 L28.3,280.3 L-30.4,280.3 Z M-2.5,255.3 h3 v16.7 h-3 Z M121.2,150.6 L132.6,197.2 L109.7,197.2 Z M121.2,170.9 L135.7,217.5 L106.6,217.5 Z M121.2,191.2 L138.8,237.8 L103.5,237.8 Z M121.2,211.5 L141.9,258.1 L100.4,258.1 Z M121.2,231.8 L145.0,278.4 L97.3,278.4 Z M119.7,258.1 h3 v13.9 h-3 Z M29.5,98.5 L46.0,165.4 L13.1,165.4 Z M29.5,127.7 L50.4,194.6 L8.6,194.6 Z M29.5,156.8 L54.9,223.7 L4.1,223.7 Z M29.5,186.0 L59.4,252.9 L-0.3,252.9 Z M29.5,215.1 L63.8,282.0 L-4.8,282.0 Z M28.0,252.9 h3 v19.1 h-3 Z M88.6,140.2 L101.1,190.8 L76.2,190.8 Z M88.6,162.3 L104.5,212.9 L72.8,212.9 Z M88.6,184.3 L107.9,235.0 L69.4,235.0 Z M88.6,206.4 L111.2,257.0 L66.1,257.0 Z M88.6,228.5 L114.6,279.1 L62.7,279.1 Z M87.1,257.0 h3 v15.0 h-3 Z M308.4,90.3 L325.7,160.4 L291.1,160.4 Z M308.4,120.8 L330.3,190.9 L286.5,190.9 Z M308.4,151.4 L335.0,221.5 L281.8,221.5 Z M308.4,181.9 L339.7,252.0 L277.1,252.0 Z M308.4,212.5 L344.3,282.6 L272.5,282.6 Z M306.9,252.0 h3 v20.0 h-3 Z M47.7,124.1 L61.7,181.0 L33.7,181.0 Z M47.7,148.9 L65.5,205.8 L29.9,205.8 Z M47.7,173.7 L69.3,230.6 L26.1,230.6 Z M47.7,198.5 L73.1,255.4 L22.3,255.4 Z M47.7,223.3 L76.9,280.2 L18.5,280.2 Z M46.2,255.4 h3 v16.6 h-3 Z M441.5,89.3 L458.9,159.8 L424.2,159.8 Z M441.5,120.0 L463.6,190.5 L419.5,190.5 Z M441.5,150.8 L468.3,221.2 L414.8,221.2 Z M441.5,181.5 L473.0,251.9 L410.1,251.9 Z M441.5,212.2 L477.7,282.6 L405.4,282.6 Z M440.0,251.9 h3 v20.1 h-3 Z M668.2,90.9 L685.4,160.7 L651.0,160.7 Z M668.2,121.3 L690.0,191.2 L646.3,191.2 Z M668.2,151.8 L694.7,221.6 L641.7,221.6 Z M668.2,182.2 L699.4,252.1 L637.0,252.1 Z M668.2,212.7 L704.0,282.5 L632.4,282.5 Z M666.7,252.1 h3 v19.9 h-3 Z M213.9,126.8 L227.6,182.6 L200.1,182.6 Z M213.9,151.1 L231.3,207.0 L196.4,207.0 Z M213.9,175.5 L235.1,231.3 L192.7,231.3 Z M213.9,199.8 L238.8,255.7 L189.0,255.7 Z M213.9,224.2 L242.5,280.0 L185.2,280.0 Z M212.4,255.7 h3 v16.3 h-3 Z M281.4,89.3 L298.7,159.8 L264.0,159.8 Z M281.4,120.0 L303.4,190.5 L259.3,190.5 Z M281.4,150.7 L308.1,221.2 L254.6,221.2 Z M281.4,181.4 L312.8,251.9 L249.9,251.9 Z M281.4,212.2 L317.5,282.7 L245.2,282.7 Z M279.9,251.9 h3 v20.1 h-3 Z M784.5,147.9 L796.2,195.5 L772.8,195.5 Z M784.5,168.7 L799.4,216.3 L769.6,216.3 Z M784.5,189.4 L802.6,237.0 L766.4,237.0 Z M784.5,210.2 L805.7,257.8 L763.3,257.8 Z M784.5,230.9 L808.9,278.5 L760.1,278.5 Z M783.0,257.8 h3 v14.2 h-3 Z M128.0,141.4 L140.4,191.6 L115.7,191.6 Z M128.0,163.3 L143.7,213.4 L112.3,213.4 Z M128.0,185.2 L147.0,235.3 L109.0,235.3 Z M128.0,207.0 L150.4,257.1 L105.7,257.1 Z M128.0,228.9 L153.7,279.0 L102.3,279.0 Z M126.5,257.1 h3 v14.9 h-3 Z M176.0,121.2 L190.3,179.2 L161.7,179.2 Z M176.0,146.5 L194.2,204.5 L157.8,204.5 Z M176.0,171.8 L198.0,229.8 L154.0,229.8 Z M176.0,197.1 L201.9,255.1 L150.1,255.1 Z M176.0,222.4 L205.8,280.4 L146.2,280.4 Z M174.5,255.1 h3 v16.9 h-3 Z M474.9,139.0 L487.4,190.1 L462.3,190.1 Z M474.9,161.3 L490.8,212.4 L458.9,212.4 Z M474.9,183.5 L494.3,234.6 L455.5,234.6 Z M474.9,205.8 L497.7,256.9 L452.1,256.9 Z M474.9,228.1 L501.1,279.2 L448.7,279.2 Z M473.4,256.9 h3 v15.1 h-3 Z M-16.6,126.5 L-2.8,182.5 L-30.3,182.5 Z M-16.6,150.9 L0.9,206.9 L-34.1,206.9 Z M-16.6,175.3 L4.7,231.3 L-37.8,231.3 Z M-16.6,199.7 L8.4,255.6 L-41.5,255.6 Z M-16.6,224.1 L12.1,280.0 L-45.3,280.0 Z M-18.1,255.6 h3 v16.4 h-3 Z M290.2,114.7 L305.1,175.3 L275.3,175.3 Z M290.2,141.1 L309.1,201.7 L271.2,201.7 Z M290.2,167.5 L313.2,228.1 L267.2,228.1 Z M290.2,193.9 L317.2,254.5 L263.1,254.5 Z M290.2,220.3 L321.2,280.9 L259.1,280.9 Z M288.7,254.5 h3 v17.5 h-3 Z M780.6,104.8 L796.5,169.2 L764.7,169.2 Z M780.6,132.9 L800.8,197.3 L760.4,197.3 Z M780.6,160.9 L805.1,225.4 L756.1,225.4 Z M780.6,189.0 L809.4,253.5 L751.9,253.5 Z M780.6,217.1 L813.7,281.6 L747.6,281.6 Z M779.1,253.5 h3 v18.5 h-3 Z M413.0,110.6 L428.3,172.8 L397.7,172.8 Z M413.0,137.7 L432.5,199.9 L393.6,199.9 Z M413.0,164.8 L436.6,227.0 L389.4,227.0 Z M413.0,191.9 L440.7,254.1 L385.3,254.1 Z M413.0,219.0 L444.9,281.2 L381.1,281.2 Z M411.5,254.1 h3 v17.9 h-3 Z M548.0,155.7 L559.0,200.3 L537.0,200.3 Z M548.0,175.1 L562.0,219.7 L534.1,219.7 Z M548.0,194.5 L564.9,239.1 L531.1,239.1 Z M548.0,214.0 L567.9,258.6 L528.1,258.6 Z M548.0,233.4 L570.9,278.0 L525.1,278.0 Z M546.5,258.6 h3 v13.4 h-3 Z M735.6,97.6 L752.2,164.8 L719.1,164.8 Z M735.6,126.9 L756.6,194.1 L714.6,194.1 Z M735.6,156.2 L761.1,223.5 L710.1,223.5 Z M735.6,185.5 L765.6,252.8 L705.6,252.8 Z M735.6,214.8 L770.1,282.1 L701.1,282.1 Z M734.1,252.8 h3 v19.2 h-3 Z M714.6,96.2 L731.3,164.0 L697.9,164.0 Z M714.6,125.7 L735.8,193.5 L693.4,193.5 Z M714.6,155.3 L740.3,223.1 L688.9,223.1 Z M714.6,184.8 L744.8,252.6 L684.3,252.6 Z M714.6,214.4 L749.4,282.2 L679.8,282.2 Z M713.1,252.6 h3 v19.4 h-3 Z" fill="#34463b" opacity="0.9"/></svg></div>
+    <div class="layer mist m2" data-depth="0.1"></div>
+    <div class="layer tl near" data-depth="0.05"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M309.6,100.1 L328.7,182.0 L290.5,182.0 Z M309.6,135.8 L333.9,217.6 L285.3,217.6 Z M309.6,171.5 L339.1,253.3 L280.1,253.3 Z M309.6,207.2 L344.3,289.0 L274.9,289.0 Z M309.6,242.8 L349.5,324.7 L269.7,324.7 Z M308.1,289.0 h3 v23.0 h-3 Z M67.0,76.6 L88.3,167.6 L45.7,167.6 Z M67.0,116.3 L94.0,207.3 L39.9,207.3 Z M67.0,155.9 L99.8,247.0 L34.2,247.0 Z M67.0,195.6 L105.6,286.7 L28.4,286.7 Z M67.0,235.3 L111.3,326.3 L22.6,326.3 Z M65.5,286.7 h3 v25.3 h-3 Z M32.3,133.3 L48.4,202.2 L16.2,202.2 Z M32.3,163.3 L52.8,232.2 L11.8,232.2 Z M32.3,193.4 L57.1,262.3 L7.4,262.3 Z M32.3,223.4 L61.5,292.3 L3.1,292.3 Z M32.3,253.4 L65.9,322.4 L-1.3,322.4 Z M30.8,292.3 h3 v19.7 h-3 Z M155.4,123.8 L172.3,196.4 L138.4,196.4 Z M155.4,155.4 L176.9,228.1 L133.8,228.1 Z M155.4,187.1 L181.5,259.7 L129.2,259.7 Z M155.4,218.7 L186.1,291.4 L124.6,291.4 Z M155.4,250.4 L190.7,323.0 L120.0,323.0 Z M153.9,291.4 h3 v20.6 h-3 Z M265.6,134.7 L281.6,203.1 L249.7,203.1 Z M265.6,164.5 L286.0,232.9 L245.3,232.9 Z M265.6,194.3 L290.3,262.7 L241.0,262.7 Z M265.6,224.1 L294.6,292.5 L236.7,292.5 Z M265.6,253.9 L298.9,322.3 L232.3,322.3 Z M264.1,292.5 h3 v19.5 h-3 Z M-19.8,124.9 L-2.9,197.1 L-36.7,197.1 Z M-19.8,156.3 L1.7,228.5 L-41.3,228.5 Z M-19.8,187.8 L6.2,260.0 L-45.8,260.0 Z M-19.8,219.3 L10.8,291.5 L-50.4,291.5 Z M-19.8,250.8 L15.4,323.0 L-55.0,323.0 Z M-21.3,291.5 h3 v20.5 h-3 Z M65.2,103.6 L84.1,184.1 L46.4,184.1 Z M65.2,138.7 L89.1,219.2 L41.3,219.2 Z M65.2,173.8 L94.2,254.3 L36.2,254.3 Z M65.2,208.9 L99.3,289.4 L31.1,289.4 Z M65.2,244.0 L104.4,324.4 L26.0,324.4 Z M63.7,289.4 h3 v22.6 h-3 Z M1.4,52.6 L24.9,153.0 L-22.1,153.0 Z M1.4,96.3 L31.3,196.7 L-28.4,196.7 Z M1.4,140.1 L37.6,240.5 L-34.8,240.5 Z M1.4,183.9 L44.0,284.3 L-41.1,284.3 Z M1.4,227.6 L50.3,328.0 L-47.5,328.0 Z M-0.1,284.3 h3 v27.7 h-3 Z M495.8,125.1 L512.7,197.2 L479.0,197.2 Z M495.8,156.6 L517.2,228.7 L474.4,228.7 Z M495.8,188.0 L521.8,260.1 L469.8,260.1 Z M495.8,219.4 L526.4,291.5 L465.3,291.5 Z M495.8,250.8 L530.9,322.9 L460.7,322.9 Z M494.3,291.5 h3 v20.5 h-3 Z M191.9,105.3 L210.6,185.1 L173.2,185.1 Z M191.9,140.1 L215.6,219.9 L168.2,219.9 Z M191.9,174.9 L220.7,254.7 L163.1,254.7 Z M191.9,209.7 L225.7,289.5 L158.1,289.5 Z M191.9,244.5 L230.8,324.3 L153.0,324.3 Z M190.4,289.5 h3 v22.5 h-3 Z M285.9,127.7 L302.5,198.8 L269.3,198.8 Z M285.9,158.7 L307.0,229.8 L264.8,229.8 Z M285.9,189.7 L311.5,260.8 L260.3,260.8 Z M285.9,220.7 L316.0,291.8 L255.8,291.8 Z M285.9,251.7 L320.5,322.8 L251.3,322.8 Z M284.4,291.8 h3 v20.2 h-3 Z M693.1,40.7 L717.7,145.7 L668.5,145.7 Z M693.1,86.5 L724.3,191.5 L661.9,191.5 Z M693.1,132.3 L731.0,237.3 L655.2,237.3 Z M693.1,178.0 L737.6,283.1 L648.6,283.1 Z M693.1,223.8 L744.3,328.9 L641.9,328.9 Z M691.6,283.1 h3 v28.9 h-3 Z M371.4,91.6 L391.3,176.8 L351.5,176.8 Z M371.4,128.7 L396.7,213.9 L346.1,213.9 Z M371.4,165.9 L402.1,251.0 L340.7,251.0 Z M371.4,203.0 L407.5,288.2 L335.3,288.2 Z M371.4,240.1 L412.9,325.3 L329.9,325.3 Z M369.9,288.2 h3 v23.8 h-3 Z M52.1,129.8 L68.6,200.1 L35.7,200.1 Z M52.1,160.4 L73.0,230.7 L31.3,230.7 Z M52.1,191.1 L77.5,261.3 L26.8,261.3 Z M52.1,221.7 L81.9,292.0 L22.4,292.0 Z M52.1,252.3 L86.4,322.6 L17.9,322.6 Z M50.6,292.0 h3 v20.0 h-3 Z M267.8,113.5 L285.7,190.1 L249.9,190.1 Z M267.8,146.9 L290.6,223.6 L245.0,223.6 Z M267.8,180.3 L295.4,257.0 L240.2,257.0 Z M267.8,213.7 L300.3,290.4 L235.3,290.4 Z M267.8,247.1 L305.1,323.8 L230.5,323.8 Z M266.3,290.4 h3 v21.6 h-3 Z M676.2,123.9 L693.2,196.5 L659.3,196.5 Z M676.2,155.5 L697.8,228.1 L654.7,228.1 Z M676.2,187.1 L702.4,259.7 L650.1,259.7 Z M676.2,218.8 L707.0,291.4 L645.5,291.4 Z M676.2,250.4 L711.6,323.0 L640.9,323.0 Z M674.7,291.4 h3 v20.6 h-3 Z" fill="#1b281f" opacity="1"/></svg></div>
+    <canvas id="motes"></canvas>
+    <div class="hero-inner" id="heroInner">
+      <!-- Lägg din krämfärgade Q-logga som assets/logo.png. Saknas filen döljs den. -->
+      <img class="logo" src="assets/logo.png" alt="" onerror="this.remove()">
+      <div class="eyebrow">The Quiet Intent</div>
+      <h1><span class="hl">What I</span><br><span class="hl">actually use</span></h1>
+      <div class="lede-wrap"><span class="lede">Feel better. From the inside out.</span></div>
+    </div>
+    <div class="cue" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <p class="intro reveal">You don't need to optimize more. You need to understand more, then choose with intent.</p>
+
+    <!-- Märkning: ska stå synligt, nära länkarna -->
+    <div class="disclosure reveal">
+      <strong>Ad · Affiliate links</strong><br>
+      The links below are affiliate links. If you buy through them, I earn a small commission at no extra cost to you.
+    </div>
+
+    <p class="hint reveal">Choose a theme</p>
+
+    <div id="shelf">
+
+      
+      <!-- ===== SUPPLEMENTS · egen tile-bild: assets/cat-supplements.jpg ===== -->
+      <article class="cat reveal" id="supplements" style="--img:url('assets/cat-supplements.jpg'); --c1:#7a5a3a; --c2:#241a13; --glow:#d9b27a">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="supplements-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Supplements</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="supplements-body" role="region" aria-label="Supplements">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B00bzDfZ0" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="L-taurine"><img src="assets/products/l-taurine.jpg" alt="WeightWorld L-Taurine Capsules" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld L-Taurine Capsules</h3>
+                  <p>1,000 mg of L-taurine per serving. 180 amino acid capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0eqBUeq1" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Creatine"><img src="assets/products/creatine.jpg" alt="Creatine Monohydrate Tablets" loading="lazy"></div>
+                <div class="info">
+                  <h3>Creatine Monohydrate Tablets</h3>
+                  <p>3,000 mg per dose. Lab-tested. 270 vegan tablets.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0j5xAXQQ" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="L-carnitine"><img src="assets/products/l-carnitine.jpg" alt="WeightWorld L-Carnitine L-Tartrate" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld L-Carnitine L-Tartrate</h3>
+                  <p>3,000 mg per dose. 120 vegan capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0gxYGXkW" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Resveratrol"><img src="assets/products/resveratrol.jpg" alt="Trans-Resveratrol with Quercetin, 550 mg" loading="lazy"></div>
+                <div class="info">
+                  <h3>Trans-Resveratrol with Quercetin, 550 mg</h3>
+                  <p>120 vegan capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B05LtomYb" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Probiotic"><img src="assets/products/probiotic.jpg" alt="WeightWorld Pro Probiotic Complex" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld Pro Probiotic Complex</h3>
+                  <p>60 billion CFU per serving.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B07a8dYL4" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Ca-AKG"><img src="assets/products/ca-akg.jpg" alt="Source of Nature Ca-AKG, Calcium Alpha-Ketoglutarate" loading="lazy"></div>
+                <div class="info">
+                  <h3>Source of Nature Ca-AKG, Calcium Alpha-Ketoglutarate</h3>
+                  <p>1,000 mg Ca-AKG per serving, 500 mg per capsule. 60 capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0bqCy8Gg" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Turmeric"><img src="assets/products/turmeric.jpg" alt="WeightWorld Organic Turmeric Capsules" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld Organic Turmeric Capsules</h3>
+                  <p>Organic turmeric with ginger and black pepper.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B04n8PCQ5" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Vitamin C"><img src="assets/products/vitamin-c.jpg" alt="Liposomal Vitamin C, 1,000 mg" loading="lazy"></div>
+                <div class="info">
+                  <h3>Liposomal Vitamin C, 1,000 mg</h3>
+                  <p>1,000 mg vitamin C per serving. 180 vegan capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0ibTHznI" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Magnesium"><img src="assets/products/magtein-magnesium.jpg" alt="Magtein Magnesium L-Threonate" loading="lazy"></div>
+                <div class="info">
+                  <h3>Magtein Magnesium L-Threonate</h3>
+                  <p>144 mg elemental magnesium per serving. 180 vegan capsules. Human research on this form is still early and based on small studies.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== FACE · egen tile-bild: assets/cat-face.jpg ===== -->
+      <article class="cat reveal" id="face" style="--img:url('assets/cat-face.jpg'); --c1:#8a5d58; --c2:#2b1a1a; --glow:#e6b8aa">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="face-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Face</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="face-body" role="region" aria-label="Face">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B0dMZ9P6s" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Hyaluronic serum"><img src="assets/products/hyaluronic-serum.jpg" alt="Hyaluronic Acid Serum, organic" loading="lazy"></div>
+                <div class="info">
+                  <h3>Hyaluronic Acid Serum, organic</h3>
+                  <p>Organic and 100% vegan hyaluronic acid serum, 50 ml.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0cJbNVhz" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Volufiline"><img src="assets/products/volufiline-serum.jpg" alt="Volufiline Serum" loading="lazy"></div>
+                <div class="info">
+                  <h3>Volufiline Serum</h3>
+                  <p>A serum with Volufiline.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0idbxmk1" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Black rice serum"><img src="assets/products/haruharu-serum.jpg" alt="Haruharu Wonder Black Rice Hyaluronic Serum" loading="lazy"></div>
+                <div class="info">
+                  <h3>Haruharu Wonder Black Rice Hyaluronic Serum</h3>
+                  <p>A black rice and hyaluronic acid serum, marketed as anti-wrinkle care.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0bVcFKL9" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Barrier cream"><img src="assets/products/dr-althea-barrier-cream.jpg" alt="Dr.Althea 147 Barrier Cream" loading="lazy"></div>
+                <div class="info">
+                  <h3>Dr.Althea 147 Barrier Cream</h3>
+                  <p>A barrier cream from Dr.Althea.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B05F48SEY" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Chin mask"><img src="assets/products/chin-mask.jpg" alt="Chin Mask" loading="lazy"></div>
+                <div class="info">
+                  <h3>Chin Mask</h3>
+                  <p>A mask made for the chin, like a face mask for that area.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== OILS · egen tile-bild: assets/cat-oils.jpg ===== -->
+      <article class="cat reveal" id="oils" style="--img:url('assets/cat-oils.jpg'); --c1:#8a6a2f; --c2:#241b0e; --glow:#e6c077">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="oils-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Oils</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="oils-body" role="region" aria-label="Oils">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B0g4Mqaej" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Almond oil"><img src="assets/products/almond-oil.jpg" alt="Almond Oil" loading="lazy"></div>
+                <div class="info">
+                  <h3>Almond Oil</h3>
+                  <p>Almond oil for skin and hair.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0dxRUNPy" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Argan oil"><img src="assets/products/argan-oil.jpg" alt="Organic Cold-Pressed Argan Oil" loading="lazy"></div>
+                <div class="info">
+                  <h3>Organic Cold-Pressed Argan Oil</h3>
+                  <p>Organic argan oil, cold-pressed.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0eNgHkLJ" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Castor oil"><img src="assets/products/castor-oil.jpg" alt="Organic Castor Oil, 500 ml" loading="lazy"></div>
+                <div class="info">
+                  <h3>Organic Castor Oil, 500 ml</h3>
+                  <p>Pure organic castor oil, cold-pressed.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== BODY & HAIR · egen tile-bild: assets/cat-body.jpg ===== -->
+      <article class="cat reveal" id="body" style="--img:url('assets/cat-body.jpg'); --c1:#4a6a5a; --c2:#141f19; --glow:#bdd4b4">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="body-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Body &amp; hair</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="body-body" role="region" aria-label="Body &amp; hair">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B00CU6Xcz" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Scalp shampoo"><img src="assets/products/eucerin-shampoo.jpg" alt="Eucerin DermoCapillaire Scalp-Soothing Urea Shampoo" loading="lazy"></div>
+                <div class="info">
+                  <h3>Eucerin DermoCapillaire Scalp-Soothing Urea Shampoo</h3>
+                  <p>A scalp-soothing shampoo with urea from Eucerin.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0ffLXFqe" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Deodorant"><img src="assets/products/ben-anna-deodorant.jpg" alt="BEN &amp; ANNA Natural Deodorant, Pink Grapefruit" loading="lazy"></div>
+                <div class="info">
+                  <h3>BEN &amp; ANNA Natural Deodorant, Pink Grapefruit</h3>
+                  <p>A natural deodorant in the scent Pink Grapefruit.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B04rq2DH1" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Vibration plate"><img src="assets/products/vibration-plate.jpg" alt="Vibration Plate" loading="lazy"></div>
+                <div class="info">
+                  <h3>Vibration Plate</h3>
+                  <p>A vibration plate for movement at home.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== CYCLE · egen tile-bild: assets/cat-cycle.jpg ===== -->
+      <article class="cat reveal" id="cycle" style="--img:url('assets/cat-cycle.jpg'); --c1:#7a4a5c; --c2:#1e1119; --glow:#e0a8bb">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="cycle-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Cycle</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="cycle-body" role="region" aria-label="Cycle">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B09pRtmtj" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Heat patches"><img src="assets/products/heat-patches.jpg" alt="Heat Patches for Your Period" loading="lazy"></div>
+                <div class="info">
+                  <h3>Heat Patches for Your Period</h3>
+                  <p>Heat patches made for menstruation.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0i0NLJYW" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Pouch set"><img src="assets/products/pouch-set.jpg" alt="Pouch Set for Tampons and Pads" loading="lazy"></div>
+                <div class="info">
+                  <h3>Pouch Set for Tampons and Pads</h3>
+                  <p>Three pouches for tampons plus a small pouch for pads, made with first periods in mind.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== CALM · egen tile-bild: assets/cat-calm.jpg ===== -->
+      <article class="cat reveal" id="calm" style="--img:url('assets/cat-calm.jpg'); --c1:#34476e; --c2:#0f1424; --glow:#a6b9e8">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="calm-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Calm</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="calm-body" role="region" aria-label="Calm">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B04fv0sa5" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Singing bowls"><img src="assets/products/singing-bowls.jpg" alt="Tibetan Singing Bowl Set" loading="lazy"></div>
+                <div class="info">
+                  <h3>Tibetan Singing Bowl Set</h3>
+                  <p>A Tibetan singing bowl set.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B01Q5k7C4" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Diffuser + salt lamp"><img src="assets/products/diffuser-salt-lamp.jpg" alt="SALKING 2-in-1 Aroma Diffuser and Salt Lamp" loading="lazy"></div>
+                <div class="info">
+                  <h3>SALKING 2-in-1 Aroma Diffuser and Salt Lamp</h3>
+                  <p>An aroma diffuser and a Salt Range (Pakistan) salt lamp in one, with a flame effect.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== BOOKS & CARDS · egen tile-bild: assets/cat-books.jpg ===== -->
+      <article class="cat reveal" id="books" style="--img:url('assets/cat-books.jpg'); --c1:#6a4f3a; --c2:#1c140f; --glow:#d9b27a">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="books-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Books &amp; cards</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="books-body" role="region" aria-label="Books &amp; cards">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B0b6idHEh" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Simply Plants"><img src="assets/products/simply-plants.jpg" alt="Simply Plants" loading="lazy"></div>
+                <div class="info">
+                  <h3>Simply Plants</h3>
+                  <p>A plant-based cookbook.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0fePsxaW" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Self-care cards"><img src="assets/products/self-care-cards.jpg" alt="Self-Care Cards" loading="lazy"></div>
+                <div class="info">
+                  <h3>Self-Care Cards</h3>
+                  <p>A deck of cards in the spirit of oracle cards, around health and looking after yourself.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span><span class="tag">Ad</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fler kategorier: kopiera ett helt <article class="cat"> och ändra id, färger, rubrik och korten. -->
+
+    </div>
+
+    <footer class="reveal">
+      <p><a href="https://www.instagram.com/thequietintent/" target="_blank" rel="noopener noreferrer">@TheQuietIntent</a></p>
+      <p class="small">As an Amazon Associate I earn from qualifying purchases.</p>
+      <p class="small">This page shares personal experience and is not medical advice. Supplements do not replace a varied diet. If you are pregnant, take medication or have a medical condition, talk to a healthcare professional first.</p>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+    /* ---------- scroll-reveal ---------- */
+    var reveals = $$('.reveal');
+    reveals.forEach(function (el, i) { el.style.setProperty('--d', Math.min(i % 3, 2) * 0.09 + 's'); });
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else { reveals.forEach(function (el) { el.classList.add('in'); }); }
+
+    /* ---------- produktbilder: visa platshållare om bilden saknas ---------- */
+    function watchImg(img, holder) {
+      function ok() { holder.classList.add('has-img'); }
+      img.addEventListener('load', ok);
+      img.addEventListener('error', function () { img.remove(); });
+      if (img.complete && img.naturalWidth) ok();
+    }
+    $$('.media').forEach(function (m) { var im = $('img', m); if (im) watchImg(im, m); });
+
+    /* ---------- kategorier ---------- */
+    var cats = $$('.cat');
+    function closeCat(c) { c.classList.remove('open'); $('.cat-head', c).setAttribute('aria-expanded', 'false'); }
+    function openCat(c, scroll) {
+      cats.forEach(function (o) { if (o !== c) closeCat(o); });
+      c.classList.add('open'); $('.cat-head', c).setAttribute('aria-expanded', 'true');
+      try { history.replaceState(null, '', '#' + c.id); } catch (e) {}
+      if (scroll === false) return;
+      var done = false, body = $('.cat-body', c);
+      function go() { if (done) return; done = true; c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+      body.addEventListener('transitionend', function f(e) { if (e.propertyName === 'grid-template-rows') { body.removeEventListener('transitionend', f); go(); } });
+      setTimeout(go, 1000);
+    }
+
+    cats.forEach(function (cat, idx) {
+      var head = $('.cat-head', cat), cards = $$('.card', cat), peek = $('.peek', cat), deck = $('.deck', cat);
+      $('.cat-kicker', cat).textContent = ('0' + (idx + 1)).slice(-2);
+      $('.cat-sub', cat).textContent = cards.length + (cards.length === 1 ? ' pick' : ' picks');
+      cards.forEach(function (c, i) { c.style.setProperty('--i', i); });
+
+      cards.slice(0, 3).forEach(function (c, i) {
+        var pk = document.createElement('span'); pk.className = 'pk'; pk.style.setProperty('--k', i); pk.setAttribute('data-label', (($('.media', c).getAttribute('data-label') || '').charAt(0) || '').toUpperCase());
+        var src = $('.media img', c);
+        if (src) { var im = new Image(); im.alt = ''; im.src = src.getAttribute('src'); pk.appendChild(im); watchImg(im, pk); }
+        peek.appendChild(pk);
+      });
+
+      if (cards.length > 1) {
+        var ar = document.createElement('div'); ar.className = 'arrows';
+        ar.innerHTML = '<button class="arr" type="button" aria-label="Previous">←</button><button class="arr" type="button" aria-label="Next">→</button>';
+        $('.cat-body-inner', cat).insertBefore(ar, deck);
+        var btns = $$('.arr', ar);
+        btns[0].addEventListener('click', function () { deck.scrollBy({ left: -300, behavior: 'smooth' }); });
+        btns[1].addEventListener('click', function () { deck.scrollBy({ left: 300, behavior: 'smooth' }); });
+      }
+
+      head.addEventListener('click', function (e) {
+        if (!reduce) {
+          var r = head.getBoundingClientRect(), d = document.createElement('span');
+          d.className = 'ripple'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+          head.appendChild(d); setTimeout(function () { d.remove(); }, 800);
+        }
+        if (cat.classList.contains('open')) { closeCat(cat); try { history.replaceState(null, '', location.pathname); } catch (e2) {} }
+        else openCat(cat);
+      });
+
+      head.addEventListener('pointermove', function (e) {
+        var r = head.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        cat.style.setProperty('--x', x + 'px'); cat.style.setProperty('--y', y + 'px');
+        if (fine && !reduce) {
+          cat.style.setProperty('--bx', ((.5 - x / r.width) * 22).toFixed(1) + 'px');
+          cat.style.setProperty('--by', ((.5 - y / r.height) * 14).toFixed(1) + 'px');
+        }
+      });
+      head.addEventListener('pointerleave', function () { cat.style.setProperty('--bx', '0px'); cat.style.setProperty('--by', '0px'); });
+    });
+
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cats.forEach(closeCat); });
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.classList.contains('cat')) setTimeout(function () { openCat(target, true); }, 600);
+
+    if (reduce) return;
+
+    /* ---------- parallax i hero ---------- */
+    var hero = $('#hero'), inner = $('#heroInner'), prog = $('#progress');
+    var layers = $$('.layer', hero);
+    var mx = 0, my = 0, tx = 0, ty = 0, sy = 0, ticking = false, heroH = hero.offsetHeight;
+    function frame() {
+      ticking = false;
+      mx += (tx - mx) * .08; my += (ty - my) * .08;
+      var s = Math.min(sy, heroH * 1.2);
+      layers.forEach(function (l) {
+        var d = parseFloat(l.getAttribute('data-depth')) || 0;
+        l.style.transform = 'translate3d(' + (mx * d * -26).toFixed(2) + 'px,' + (s * d * .55 + my * d * -10).toFixed(2) + 'px,0)';
+      });
+      var f = Math.min(sy / (heroH * .7), 1);
+      inner.style.transform = 'translate3d(0,' + (sy * .22).toFixed(1) + 'px,0)';
+      inner.style.opacity = (1 - f * 1.1).toFixed(3);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0).toFixed(4) + ')';
+      if (Math.abs(tx - mx) > .001 || Math.abs(ty - my) > .001) request();
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', function () { sy = window.scrollY; request(); }, { passive: true });
+    window.addEventListener('resize', function () { heroH = hero.offsetHeight; request(); });
+    if (fine) hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; request();
+    });
+    window.addEventListener('deviceorientation', function (e) {
+      if (e.gamma == null) return;
+      tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 40)); request();
+    }, { passive: true });
+    request();
+
+    /* ---------- ljuspartiklar ---------- */
+    var cv = $('#motes'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, motes = [], visible = true;
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function seed() {
+      motes = []; var n = Math.round(Math.min(46, W / 12));
+      for (var i = 0; i < n; i++) motes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6, v: Math.random() * .18 + .05, a: Math.random() * 6.28, s: Math.random() * .012 + .004, o: Math.random() * .5 + .25 });
+    }
+    function tick() {
+      if (visible) {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < motes.length; i++) {
+          var m = motes[i]; m.a += m.s; m.y -= m.v; m.x += Math.sin(m.a) * .25;
+          if (m.y < -6) { m.y = H + 6; m.x = Math.random() * W; }
+          var tw = (Math.sin(m.a * 2.3) + 1) / 2, g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4);
+          g.addColorStop(0, 'rgba(255,240,210,' + (m.o * (.4 + tw * .6)).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,240,210,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 4, 0, 6.283); ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    size(); seed(); tick();
+    window.addEventListener('resize', function () { size(); seed(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+  })();
+  </script>
+</body>
+</html>
