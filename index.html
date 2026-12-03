@@ -106,6 +106,8 @@
     .cat-body-inner { min-height: 0; overflow: hidden; position: relative; }
     .deck { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 22px 24px 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .deck::-webkit-scrollbar { display: none; }
+    .deck.grab { cursor: grab; } .deck.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; } .deck.dragging .card { pointer-events: none; }
+    .deck .card, .deck img { -webkit-user-drag: none; }
     .card { flex: 0 0 min(76%, 290px); scroll-snap-align: center; display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 22px; padding: 12px 12px 18px; background: rgba(244,240,234,.06);
       opacity: 0; transform: translate3d(80px, 12px, 0) rotate(6deg) scale(.9); transform-origin: 0 100%;
       transition: opacity .7s var(--ease), transform 1s var(--ease), border-color .3s ease, box-shadow .4s ease; transition-delay: calc(var(--i, 0) * 110ms + 260ms); }
@@ -555,6 +557,37 @@
         if (src) { var im = new Image(); im.alt = ''; im.src = src.getAttribute('src'); pk.appendChild(im); watchImg(im, pk); }
         peek.appendChild(pk);
       });
+
+
+      (function () {
+        var down = false, moved = false, sx = 0, sl = 0, lastX = 0, lastT = 0, vel = 0;
+        deck.classList.add('grab');
+        deck.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          down = true; moved = false; sx = e.clientX; sl = deck.scrollLeft; lastX = e.clientX; lastT = performance.now(); vel = 0;
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - sx;
+          if (!moved && Math.abs(dx) > 5) { moved = true; deck.classList.add('dragging'); }
+          if (!moved) return;
+          deck.scrollLeft = sl - dx;
+          var now = performance.now(); vel = (lastX - e.clientX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+        });
+        function end() {
+          if (!down) return; down = false;
+          if (moved) {
+            var target = deck.scrollLeft + vel * 220;
+            deck.classList.remove('dragging');
+            deck.scrollTo({ left: target, behavior: 'smooth' });
+            setTimeout(function () { moved = false; }, 0);
+          }
+        }
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+        deck.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+        deck.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      })();
 
       if (cards.length > 1) {
         var ar = document.createElement('div'); ar.className = 'arrows';
