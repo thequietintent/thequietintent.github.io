@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Quiet Intent | Slow Your Mind · What I use</title>
+  <meta name="description" content="Simple tools for your body, mind and nervous system. What I actually use, chosen with intent.">
+  <meta name="theme-color" content="#566268">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141a15; --text: #f4f0ea; --muted: rgba(244,240,234,.7); --line: rgba(244,240,234,.16);
+      --glass: rgba(244,240,234,.06); --amber: #d2ab72; --rose: #cfa097; --ease: cubic-bezier(.22,.8,.24,1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    button { font: inherit; color: inherit; }
+
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 50; background: linear-gradient(90deg, var(--rose), var(--amber)); transform-origin: 0 50%; transform: scaleX(0); opacity: .9; }
+
+    /* ===== HERO ===== */
+    .hero { position: relative; min-height: 66vh; min-height: 66svh; display: flex; align-items: flex-start; justify-content: center; text-align: center; padding: 92px 24px 120px; overflow: hidden; isolation: isolate; }
+    .layer { position: absolute; left: -6%; width: 112%; will-change: transform; pointer-events: none; }
+    .sky { inset: 0; top: -6%; height: 112%; z-index: -6; overflow: hidden; }
+    .sky-img { position: absolute; left: 0; right: 0; top: 0; height: 134%; background: url("assets/hero.jpg") center top / cover no-repeat, linear-gradient(to bottom, #55626a 0%, #8e999d 45%, #b9b5a8 100%); transform: scale(1.04); animation: kenburns 46s ease-in-out infinite alternate; }
+    @keyframes kenburns { from { transform: scale(1.04) translate3d(0,0,0); } to { transform: scale(1.14) translate3d(-1.2%, -1.2%, 0); } }
+    .glow { top: 30%; height: 60%; z-index: -5; background: radial-gradient(closest-side, rgba(255,236,200,.55), rgba(255,236,200,0)); animation: breathe 9s ease-in-out infinite alternate; }
+    @keyframes breathe { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+    .mist { height: 38%; bottom: 8%; z-index: -3; background: radial-gradient(40% 60% at 20% 50%, rgba(240,234,222,.55), transparent 70%), radial-gradient(35% 55% at 62% 40%, rgba(240,234,222,.45), transparent 70%), radial-gradient(30% 50% at 92% 60%, rgba(240,234,222,.5), transparent 70%); filter: blur(14px); }
+    .mist.m1 { animation: driftA 38s linear infinite alternate; }
+    .mist.m2 { bottom: 2%; height: 30%; z-index: -1; opacity: .8; animation: driftB 52s linear infinite alternate; }
+    @keyframes driftA { from { translate: -5% 0; } to { translate: 5% 0; } }
+    @keyframes driftB { from { translate: 6% 0; } to { translate: -6% 0; } }
+    .tl { bottom: 0; height: 46%; }
+    .tl.far { z-index: -4; } .tl.mid { z-index: -2; } .tl.near { z-index: 0; }
+    .tl svg { width: 100%; height: 100%; display: block; }
+    .tl.near svg, .tl.mid svg { transform-origin: 50% 100%; animation: sway 11s ease-in-out infinite alternate; }
+    .tl.mid svg { animation-duration: 15s; animation-direction: alternate-reverse; }
+    @keyframes sway { from { transform: skewX(-.35deg); } to { transform: skewX(.35deg); } }
+    #motes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(20,26,21,.22) 0%, rgba(20,26,21,0) 30%, rgba(20,26,21,0) 62%, rgba(20,26,21,.78) 90%, var(--bg) 100%); }
+    .hero-inner { position: relative; z-index: 3; max-width: 520px; will-change: transform, opacity; }
+    .logo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 22px; box-shadow: 0 0 0 1px rgba(244,240,234,.4), 0 10px 30px rgba(0,0,0,.25); animation: rise 1.2s var(--ease) both; }
+    .eyebrow { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: #fff; font-weight: 500; text-shadow: 0 1px 12px rgba(0,0,0,.35); animation: rise 1.2s .12s var(--ease) both; }
+    .hl { display: inline-block; background: rgba(30,24,20,.5); color: #fff; padding: .16em .55em; border-radius: 14px; line-height: 1.9; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    h1 { margin-top: 22px; font-size: 21px; letter-spacing: .26em; text-transform: uppercase; font-weight: 700; }
+    h1 .hl { animation: rise 1.3s var(--ease) both; animation-delay: .3s; }
+    .hl-one { padding: .3em .8em .3em 1.1em; line-height: 1.75; border-radius: 18px; }
+    .lede-wrap { margin-top: 26px; animation: rise 1.3s .6s var(--ease) both; }
+    .lede { max-width: 290px; text-wrap: balance; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; background: rgba(30,24,20,.5); color: #fff; display: inline-block; padding: .5em .9em; border-radius: 14px; line-height: 1.8; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    .cue { position: absolute; z-index: 3; bottom: 26px; left: 50%; translate: -50% 0; width: 1px; height: 46px; background: linear-gradient(to bottom, rgba(244,240,234,0), rgba(244,240,234,.8)); animation: cue 2.4s ease-in-out infinite; }
+    @keyframes cue { 0%,100% { opacity: .2; transform: scaleY(.5); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); transform-origin: top; } }
+
+    /* ===== CONTENT ===== */
+    main { max-width: 600px; margin: 0 auto; padding: 0 22px 56px; position: relative; }
+    .reveal { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(5px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; filter: none; }
+    .intro { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.5; text-align: center; margin: -6px 0 26px; }
+    .disclosure { border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0 0 30px; font-size: 12.5px; color: var(--muted); background: var(--glass); }
+    .disclosure strong { color: var(--text); letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; font-weight: 700; }
+    .hint { text-align: center; font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: -8px 0 22px; }
+
+    /* ===== KATEGORIER (bildtiles som fäller ut produkter) ===== */
+    .cat { --x: 50%; --y: 50%; --bx: 0px; --by: 0px; --img: none; position: relative; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 28px; background: rgba(244,240,234,.04); overflow: hidden; transition: border-color .5s ease, box-shadow .6s var(--ease); }
+    .cat.open { border-color: rgba(210,171,114,.45); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+    .cat-head { position: relative; display: block; width: 100%; height: 220px; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; isolation: isolate; overflow: hidden; transition: height .85s var(--ease); -webkit-tap-highlight-color: transparent; }
+    .cat.open .cat-head { height: 124px; }
+    .cat-head:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; border-radius: 28px; }
+    .cat-bg { position: absolute; inset: -9%; z-index: -3; background: var(--img), radial-gradient(60% 80% at 78% 18%, var(--glow), transparent 62%), linear-gradient(135deg, var(--c1), var(--c2)); background-size: cover; background-position: center; transform: translate3d(var(--bx), var(--by), 0) scale(1.02); filter: brightness(.82) saturate(.95); transition: transform 1.3s var(--ease), filter .7s ease; }
+    .cat-bg::after { content: ""; position: absolute; width: 44%; aspect-ratio: 1; right: 8%; top: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,246,225,.42), transparent); filter: blur(8px); animation: orb 13s ease-in-out infinite alternate; }
+    @keyframes orb { from { transform: translate(-6%, 4%) scale(.9); } to { transform: translate(6%, -6%) scale(1.1); } }
+    .cat-shade { position: absolute; inset: 0; z-index: -2; background: radial-gradient(260px circle at var(--x) var(--y), rgba(255,240,210,.2), transparent 70%), linear-gradient(to top, rgba(10,8,6,.82), rgba(10,8,6,.15) 62%, rgba(10,8,6,.12)); transition: opacity .5s ease; }
+    .cat-text { position: absolute; left: 24px; bottom: 22px; right: 120px; display: block; }
+    .cat-kicker { display: block; font-size: 10.5px; letter-spacing: .36em; color: var(--amber); font-weight: 500; }
+    .cat-title { display: block; margin-top: 6px; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #fff; transition: letter-spacing .7s var(--ease), transform .7s var(--ease); }
+    .cat-sub { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.75); transition: opacity .5s ease, transform .6s var(--ease); }
+    .cat-plus { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(20,16,12,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .7s var(--ease), background .4s ease, border-color .4s ease; }
+    .cat-plus::before, .cat-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px; background: #fff; }
+    .cat-plus::after { transform: rotate(90deg); }
+    .cat.open .cat-plus { transform: rotate(135deg); background: var(--amber); border-color: var(--amber); }
+    .cat.open .cat-plus::before, .cat.open .cat-plus::after { background: #1b1410; }
+
+    /* små produktbilder som kikar fram i tilen */
+    .peek { position: absolute; right: 22px; bottom: 20px; width: 110px; height: 80px; pointer-events: none; transition: opacity .5s ease, transform .7s var(--ease); }
+    .cat.open .peek { opacity: 0; transform: translateY(16px); }
+    .pk { z-index: calc(4 - var(--k)); position: absolute; right: calc(var(--k) * 20px); bottom: 0; width: 50px; height: 64px; border-radius: 11px; background: linear-gradient(#f4f0ea, #e0d6c6); box-shadow: 0 12px 26px -8px rgba(0,0,0,.7); overflow: hidden; display: grid; place-items: center; transform-origin: 50% 100%; transform: rotate(calc((var(--k) - 1) * 8deg)); transition: transform .8s var(--ease); }
+    .pk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 5px; mix-blend-mode: multiply; }
+    .pk:not(.has-img)::after { content: attr(data-label); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 26px; color: #9a8363; }
+    .media:not(.has-img)::after { content: attr(data-label); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.2; text-align: center; color: #9a8363; max-width: 78%; padding: 0 6px; }
+
+    @media (hover: hover) {
+      .cat:not(.open) .cat-head:hover .cat-bg { transform: translate3d(var(--bx), var(--by), 0) scale(1.1); filter: brightness(1.02) saturate(1.1); }
+      .cat:not(.open) .cat-head:hover .cat-title { letter-spacing: .28em; transform: translateY(-4px); }
+      .cat:not(.open) .cat-head:hover .cat-plus { transform: rotate(90deg) scale(1.1); background: rgba(255,255,255,.2); border-color: #fff; }
+      .cat:not(.open) .cat-head:hover .pk { transform: translate(calc(var(--k) * -34px), calc(var(--k) * -6px)) rotate(calc((var(--k) - 1) * 13deg - 5deg)); }
+      .cat:not(.open) .cat-head:hover { box-shadow: inset 0 0 0 1px rgba(210,171,114,.5); }
+    }
+    .cat-head:active .cat-bg { transform: translate3d(var(--bx), var(--by), 0) scale(1.06); }
+
+    /* utfällningen */
+    .cat-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .85s var(--ease); }
+    .cat.open .cat-body { grid-template-rows: 1fr; }
+    .cat-body-inner { min-height: 0; overflow: hidden; position: relative; }
+    .deck { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 22px 24px 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .deck::-webkit-scrollbar { display: none; }
+    .deck.grab { cursor: grab; } .deck.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; } .deck.dragging .card { pointer-events: none; }
+    .deck .card, .deck img { -webkit-user-drag: none; }
+    .card { flex: 0 0 min(76%, 290px); scroll-snap-align: center; display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 22px; padding: 12px 12px 18px; background: rgba(244,240,234,.06);
+      opacity: 0; transform: translate3d(80px, 12px, 0) rotate(6deg) scale(.9); transform-origin: 0 100%;
+      transition: opacity .7s var(--ease), transform 1s var(--ease), border-color .3s ease, box-shadow .4s ease; transition-delay: calc(var(--i, 0) * 110ms + 260ms); }
+    .cat.open .card { opacity: 1; transform: none; }
+    .card:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    @media (hover: hover) { .cat.open .card:hover { transition-delay: 0s; transform: translateY(-5px); border-color: rgba(210,171,114,.6); box-shadow: 0 26px 40px -26px rgba(0,0,0,.8); } }
+    .media { position: relative; aspect-ratio: 1 / 1; border-radius: 15px; background: linear-gradient(160deg, #f6f1e8, #e2d8c8); display: grid; place-items: center; overflow: hidden; }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14px; mix-blend-mode: multiply; transition: transform .8s var(--ease); }
+    .card:hover .media img { transform: scale(1.06); }
+    .info { padding: 16px 8px 0; }
+    .info h3 { font-size: 13.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; line-height: 1.5; }
+    .info p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
+    .go { position: relative; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; padding-bottom: 4px; white-space: nowrap; }
+    .go::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: var(--amber); }
+    .go i { display: inline-block; font-style: normal; margin-left: 8px; transition: transform .4s var(--ease); }
+    .card:hover .go i { transform: translateX(5px); }
+    .tag { font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+    .arrows { display: none; }
+    @media (hover: hover) {
+      .arrows { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .5s ease .7s; }
+      .cat.open .arrows { opacity: 1; }
+      .arr { position: absolute; top: calc(50% - 20px); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,16,12,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; pointer-events: auto; transition: border-color .3s, background .3s; }
+      .arr:first-child { left: 8px; } .arr:last-child { right: 8px; }
+      .arr:hover { border-color: var(--amber); background: rgba(210,171,114,.2); }
+    }
+    .ripple { position: absolute; border-radius: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: rgba(255,240,210,.35); pointer-events: none; animation: ripple .8s ease-out forwards; }
+    @keyframes ripple { to { transform: scale(46); opacity: 0; } }
+
+    footer { text-align: center; margin-top: 56px; font-size: 12px; color: var(--muted); }
+    footer a { color: var(--text); text-decoration: none; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: border-color .3s; }
+    footer a:hover { border-color: var(--amber); }
+    footer p + p { margin-top: 12px; } .small { font-size: 11.5px; line-height: 1.6; }
+
+    @media (min-width: 640px) { .hero { min-height: 620px; padding-top: 110px; } h1 { font-size: 26px; } .cat-head { height: 250px; } .cat.open .cat-head { height: 140px; } .cat-title { font-size: 24px; } .card { flex-basis: 290px; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+      .reveal { opacity: 1; transform: none; filter: none; }
+      #motes, .cue { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="hero" id="hero">
+    <div class="layer sky" data-depth="0.38"><div class="sky-img"></div></div>
+    <canvas id="motes"></canvas>
+    <div class="hero-inner" id="heroInner">
+      <!-- Lägg din krämfärgade Q-logga som assets/logo.png. Saknas filen döljs den. -->
+      <img class="logo" src="assets/logo.png" alt="" onerror="this.remove()">
+      <div class="eyebrow">The Quiet Intent</div>
+      <h1><span class="hl hl-one">What I<br>actually use</span></h1>
+      <div class="lede-wrap"><span class="lede">Feel better. From the inside out.</span></div>
+    </div>
+    <div class="cue" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <p class="intro reveal">You don't need to optimize more. You need to understand more, then choose with intent.</p>
+
+    <!-- Märkning: ska stå synligt, nära länkarna -->
+    <div class="disclosure reveal">
+      <strong>Ad · Affiliate links</strong><br>
+      The links below are affiliate links. If you buy through them, I earn a small commission at no extra cost to you.
+    </div>
+
+    <p class="hint reveal">Choose a theme</p>
+
+    <div id="shelf">
+
+      
+      <!-- ===== SUPPLEMENTS · egen tile-bild: assets/cat-supplements.jpg ===== -->
+      <article class="cat reveal" id="supplements" style="--img:url('assets/cat-supplements.jpg'); --c1:#7a5a3a; --c2:#241a13; --glow:#d9b27a">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="supplements-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Supplements</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="supplements-body" role="region" aria-label="Supplements">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B00bzDfZ0" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="L-taurine"><img src="assets/products/l-taurine.jpg" alt="WeightWorld L-Taurine Capsules" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld L-Taurine Capsules</h3>
+                  <p>1,000 mg of L-taurine per serving. 180 amino acid capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0eqBUeq1" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Creatine"><img src="assets/products/creatine.jpg" alt="Creatine Monohydrate Tablets" loading="lazy"></div>
+                <div class="info">
+                  <h3>Creatine Monohydrate Tablets</h3>
+                  <p>3,000 mg per dose. Lab-tested. 270 vegan tablets.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0j5xAXQQ" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="L-carnitine"><img src="assets/products/l-carnitine.jpg" alt="WeightWorld L-Carnitine L-Tartrate" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld L-Carnitine L-Tartrate</h3>
+                  <p>3,000 mg per dose. 120 vegan capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0gxYGXkW" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Resveratrol"><img src="assets/products/resveratrol.jpg" alt="Trans-Resveratrol with Quercetin, 550 mg" loading="lazy"></div>
+                <div class="info">
+                  <h3>Trans-Resveratrol with Quercetin, 550 mg</h3>
+                  <p>120 vegan capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B05LtomYb" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Probiotic"><img src="assets/products/probiotic.jpg" alt="WeightWorld Pro Probiotic Complex" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld Pro Probiotic Complex</h3>
+                  <p>60 billion CFU per serving.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B07a8dYL4" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Ca-AKG"><img src="assets/products/ca-akg.jpg" alt="Source of Nature Ca-AKG, Calcium Alpha-Ketoglutarate" loading="lazy"></div>
+                <div class="info">
+                  <h3>Source of Nature Ca-AKG, Calcium Alpha-Ketoglutarate</h3>
+                  <p>1,000 mg Ca-AKG per serving, 500 mg per capsule. 60 capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0bqCy8Gg" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Turmeric"><img src="assets/products/turmeric.jpg" alt="WeightWorld Organic Turmeric Capsules" loading="lazy"></div>
+                <div class="info">
+                  <h3>WeightWorld Organic Turmeric Capsules</h3>
+                  <p>Organic turmeric with ginger and black pepper.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B04n8PCQ5" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Vitamin C"><img src="assets/products/vitamin-c.jpg" alt="Liposomal Vitamin C, 1,000 mg" loading="lazy"></div>
+                <div class="info">
+                  <h3>Liposomal Vitamin C, 1,000 mg</h3>
+                  <p>1,000 mg vitamin C per serving. 180 vegan capsules.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0ibTHznI" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Magnesium"><img src="assets/products/magtein-magnesium.jpg" alt="Magtein Magnesium L-Threonate" loading="lazy"></div>
+                <div class="info">
+                  <h3>Magtein Magnesium L-Threonate</h3>
+                  <p>144 mg elemental magnesium per serving. 180 vegan capsules. Human research on this form is still early and based on small studies.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== FACE · egen tile-bild: assets/cat-face.jpg ===== -->
+      <article class="cat reveal" id="face" style="--img:url('assets/cat-face.jpg'); --c1:#8a5d58; --c2:#2b1a1a; --glow:#e6b8aa">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="face-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Face</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="face-body" role="region" aria-label="Face">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B0dMZ9P6s" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Hyaluronic serum"><img src="assets/products/hyaluronic-serum.jpg" alt="Hyaluronic Acid Serum, organic" loading="lazy"></div>
+                <div class="info">
+                  <h3>Hyaluronic Acid Serum, organic</h3>
+                  <p>Organic and 100% vegan hyaluronic acid serum, 50 ml.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0cJbNVhz" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Volufiline"><img src="assets/products/volufiline-serum.jpg" alt="Volufiline Serum" loading="lazy"></div>
+                <div class="info">
+                  <h3>Volufiline Serum</h3>
+                  <p>A serum with Volufiline.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0idbxmk1" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Black rice serum"><img src="assets/products/haruharu-serum.jpg" alt="Haruharu Wonder Black Rice Hyaluronic Serum" loading="lazy"></div>
+                <div class="info">
+                  <h3>Haruharu Wonder Black Rice Hyaluronic Serum</h3>
+                  <p>A black rice and hyaluronic acid serum, marketed as anti-wrinkle care.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0bVcFKL9" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Barrier cream"><img src="assets/products/dr-althea-barrier-cream.jpg" alt="Dr.Althea 147 Barrier Cream" loading="lazy"></div>
+                <div class="info">
+                  <h3>Dr.Althea 147 Barrier Cream</h3>
+                  <p>A barrier cream from Dr.Althea.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B05F48SEY" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Chin mask"><img src="assets/products/chin-mask.jpg" alt="Chin Mask" loading="lazy"></div>
+                <div class="info">
+                  <h3>Chin Mask</h3>
+                  <p>A mask made for the chin, like a face mask for that area.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== OILS · egen tile-bild: assets/cat-oils.jpg ===== -->
+      <article class="cat reveal" id="oils" style="--img:url('assets/cat-oils.jpg'); --c1:#8a6a2f; --c2:#241b0e; --glow:#e6c077">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="oils-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Oils</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="oils-body" role="region" aria-label="Oils">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B0g4Mqaej" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Almond oil"><img src="assets/products/almond-oil.jpg" alt="Almond Oil" loading="lazy"></div>
+                <div class="info">
+                  <h3>Almond Oil</h3>
+                  <p>Almond oil for skin and hair.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0dxRUNPy" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Argan oil"><img src="assets/products/argan-oil.jpg" alt="Organic Cold-Pressed Argan Oil" loading="lazy"></div>
+                <div class="info">
+                  <h3>Organic Cold-Pressed Argan Oil</h3>
+                  <p>Organic argan oil, cold-pressed.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0eNgHkLJ" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Castor oil"><img src="assets/products/castor-oil.jpg" alt="Organic Castor Oil, 500 ml" loading="lazy"></div>
+                <div class="info">
+                  <h3>Organic Castor Oil, 500 ml</h3>
+                  <p>Pure organic castor oil, cold-pressed.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== BODY & HAIR · egen tile-bild: assets/cat-body.jpg ===== -->
+      <article class="cat reveal" id="body" style="--img:url('assets/cat-body.jpg'); --c1:#4a6a5a; --c2:#141f19; --glow:#bdd4b4">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="body-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Body &amp; hair</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="body-body" role="region" aria-label="Body &amp; hair">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B00CU6Xcz" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Scalp shampoo"><img src="assets/products/eucerin-shampoo.jpg" alt="Eucerin DermoCapillaire Scalp-Soothing Urea Shampoo" loading="lazy"></div>
+                <div class="info">
+                  <h3>Eucerin DermoCapillaire Scalp-Soothing Urea Shampoo</h3>
+                  <p>A scalp-soothing shampoo with urea from Eucerin.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0ffLXFqe" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Deodorant"><img src="assets/products/ben-anna-deodorant.jpg" alt="BEN &amp; ANNA Natural Deodorant, Pink Grapefruit" loading="lazy"></div>
+                <div class="info">
+                  <h3>BEN &amp; ANNA Natural Deodorant, Pink Grapefruit</h3>
+                  <p>A natural deodorant in the scent Pink Grapefruit.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B04rq2DH1" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Vibration plate"><img src="assets/products/vibration-plate.jpg" alt="Vibration Plate" loading="lazy"></div>
+                <div class="info">
+                  <h3>Vibration Plate</h3>
+                  <p>A vibration plate for movement at home.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== CYCLE · egen tile-bild: assets/cat-cycle.jpg ===== -->
+      <article class="cat reveal" id="cycle" style="--img:url('assets/cat-cycle.jpg'); --c1:#7a4a5c; --c2:#1e1119; --glow:#e0a8bb">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="cycle-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Cycle</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="cycle-body" role="region" aria-label="Cycle">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B09pRtmtj" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Heat patches"><img src="assets/products/heat-patches.jpg" alt="Heat Patches for Your Period" loading="lazy"></div>
+                <div class="info">
+                  <h3>Heat Patches for Your Period</h3>
+                  <p>Heat patches made for menstruation.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0i0NLJYW" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Pouch set"><img src="assets/products/pouch-set.jpg" alt="Pouch Set for Tampons and Pads" loading="lazy"></div>
+                <div class="info">
+                  <h3>Pouch Set for Tampons and Pads</h3>
+                  <p>Three pouches for tampons plus a small pouch for pads, made with first periods in mind.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== CALM · egen tile-bild: assets/cat-calm.jpg ===== -->
+      <article class="cat reveal" id="calm" style="--img:url('assets/cat-calm.jpg'); --c1:#34476e; --c2:#0f1424; --glow:#a6b9e8">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="calm-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Calm</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="calm-body" role="region" aria-label="Calm">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B04fv0sa5" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Singing bowls"><img src="assets/products/singing-bowls.jpg" alt="Tibetan Singing Bowl Set" loading="lazy"></div>
+                <div class="info">
+                  <h3>Tibetan Singing Bowl Set</h3>
+                  <p>A Tibetan singing bowl set.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B01Q5k7C4" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Diffuser + salt lamp"><img src="assets/products/diffuser-salt-lamp.jpg" alt="SALKING 2-in-1 Aroma Diffuser and Salt Lamp" loading="lazy"></div>
+                <div class="info">
+                  <h3>SALKING 2-in-1 Aroma Diffuser and Salt Lamp</h3>
+                  <p>An aroma diffuser and a Salt Range (Pakistan) salt lamp in one, with a flame effect.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== BOOKS & CARDS · egen tile-bild: assets/cat-books.jpg ===== -->
+      <article class="cat reveal" id="books" style="--img:url('assets/cat-books.jpg'); --c1:#6a4f3a; --c2:#1c140f; --glow:#d9b27a">
+        <button class="cat-head" type="button" aria-expanded="false" aria-controls="books-body">
+          <span class="cat-bg"></span><span class="cat-shade"></span>
+          <span class="cat-text"><span class="cat-kicker"></span><span class="cat-title">Books &amp; cards</span><span class="cat-sub"></span></span>
+          <span class="peek" aria-hidden="true"></span><span class="cat-plus" aria-hidden="true"></span>
+        </button>
+        <div class="cat-body" id="books-body" role="region" aria-label="Books &amp; cards">
+          <div class="cat-body-inner">
+            <div class="deck">
+              <a class="card" href="https://link.amazon/B0b6idHEh" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Simply Plants"><img src="assets/products/simply-plants.jpg" alt="Simply Plants" loading="lazy"></div>
+                <div class="info">
+                  <h3>Simply Plants</h3>
+                  <p>A plant-based cookbook.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+              <a class="card" href="https://link.amazon/B0fePsxaW" target="_blank" rel="sponsored noopener noreferrer">
+                <div class="media" data-label="Self-care cards"><img src="assets/products/self-care-cards.jpg" alt="Self-Care Cards" loading="lazy"></div>
+                <div class="info">
+                  <h3>Self-Care Cards</h3>
+                  <p>A deck of cards in the spirit of oracle cards, around health and looking after yourself.</p>
+                  <div class="meta"><span class="go">View on Amazon<i>→</i></span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fler kategorier: kopiera ett helt <article class="cat"> och ändra id, färger, rubrik och korten. -->
+
+    </div>
+
+    <footer class="reveal">
+      <p><a href="https://www.instagram.com/thequietintent/" target="_blank" rel="noopener noreferrer">@TheQuietIntent</a></p>
+      <p class="small">As an Amazon Associate I earn from qualifying purchases.</p>
+      <p class="small">This page shares personal experience and is not medical advice. Supplements do not replace a varied diet. If you are pregnant, take medication or have a medical condition, talk to a healthcare professional first.</p>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+    /* ---------- scroll-reveal ---------- */
+    var reveals = $$('.reveal');
+    reveals.forEach(function (el, i) { el.style.setProperty('--d', Math.min(i % 3, 2) * 0.09 + 's'); });
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else { reveals.forEach(function (el) { el.classList.add('in'); }); }
+
+    /* ---------- produktbilder: visa platshållare om bilden saknas ---------- */
+    function watchImg(img, holder) {
+      function ok() { holder.classList.add('has-img'); }
+      img.addEventListener('load', ok);
+      img.addEventListener('error', function () { img.remove(); });
+      if (img.complete && img.naturalWidth) ok();
+    }
+    $$('.media').forEach(function (m) { var im = $('img', m); if (im) watchImg(im, m); });
+
+    /* ---------- kategorier ---------- */
+    var cats = $$('.cat');
+    function closeCat(c) { c.classList.remove('open'); $('.cat-head', c).setAttribute('aria-expanded', 'false'); }
+    function openCat(c, scroll) {
+      cats.forEach(function (o) { if (o !== c) closeCat(o); });
+      c.classList.add('open'); $('.cat-head', c).setAttribute('aria-expanded', 'true');
+      try { history.replaceState(null, '', '#' + c.id); } catch (e) {}
+      if (scroll === false) return;
+      var done = false, body = $('.cat-body', c);
+      function go() { if (done) return; done = true; c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+      body.addEventListener('transitionend', function f(e) { if (e.propertyName === 'grid-template-rows') { body.removeEventListener('transitionend', f); go(); } });
+      setTimeout(go, 1000);
+    }
+
+    cats.forEach(function (cat, idx) {
+      var head = $('.cat-head', cat), cards = $$('.card', cat), peek = $('.peek', cat), deck = $('.deck', cat);
+      $('.cat-kicker', cat).textContent = ('0' + (idx + 1)).slice(-2);
+      $('.cat-sub', cat).textContent = cards.length + (cards.length === 1 ? ' pick' : ' picks');
+      cards.forEach(function (c, i) { c.style.setProperty('--i', i); });
+
+      cards.slice(0, 3).forEach(function (c, i) {
+        var pk = document.createElement('span'); pk.className = 'pk'; pk.style.setProperty('--k', i); pk.setAttribute('data-label', (($('.media', c).getAttribute('data-label') || '').charAt(0) || '').toUpperCase());
+        var src = $('.media img', c);
+        if (src) { var im = new Image(); im.alt = ''; im.src = src.getAttribute('src'); pk.appendChild(im); watchImg(im, pk); }
+        peek.appendChild(pk);
+      });
+
+
+      (function () {
+        var down = false, moved = false, sx = 0, sl = 0, lastX = 0, lastT = 0, vel = 0;
+        deck.classList.add('grab');
+        deck.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          down = true; moved = false; sx = e.clientX; sl = deck.scrollLeft; lastX = e.clientX; lastT = performance.now(); vel = 0;
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - sx;
+          if (!moved && Math.abs(dx) > 5) { moved = true; deck.classList.add('dragging'); }
+          if (!moved) return;
+          deck.scrollLeft = sl - dx;
+          var now = performance.now(); vel = (lastX - e.clientX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+        });
+        function end() {
+          if (!down) return; down = false;
+          if (moved) {
+            var target = deck.scrollLeft + vel * 220;
+            deck.classList.remove('dragging');
+            deck.scrollTo({ left: target, behavior: 'smooth' });
+            setTimeout(function () { moved = false; }, 0);
+          }
+        }
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+        deck.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+        deck.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      })();
+
+      if (cards.length > 1) {
+        var ar = document.createElement('div'); ar.className = 'arrows';
+        ar.innerHTML = '<button class="arr" type="button" aria-label="Previous">←</button><button class="arr" type="button" aria-label="Next">→</button>';
+        $('.cat-body-inner', cat).insertBefore(ar, deck);
+        var btns = $$('.arr', ar);
+        btns[0].addEventListener('click', function () { deck.scrollBy({ left: -300, behavior: 'smooth' }); });
+        btns[1].addEventListener('click', function () { deck.scrollBy({ left: 300, behavior: 'smooth' }); });
+      }
+
+      head.addEventListener('click', function (e) {
+        if (!reduce) {
+          var r = head.getBoundingClientRect(), d = document.createElement('span');
+          d.className = 'ripple'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+          head.appendChild(d); setTimeout(function () { d.remove(); }, 800);
+        }
+        if (cat.classList.contains('open')) { closeCat(cat); try { history.replaceState(null, '', location.pathname); } catch (e2) {} }
+        else openCat(cat);
+      });
+
+      head.addEventListener('pointermove', function (e) {
+        var r = head.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        cat.style.setProperty('--x', x + 'px'); cat.style.setProperty('--y', y + 'px');
+        if (fine && !reduce) {
+          cat.style.setProperty('--bx', ((.5 - x / r.width) * 22).toFixed(1) + 'px');
+          cat.style.setProperty('--by', ((.5 - y / r.height) * 14).toFixed(1) + 'px');
+        }
+      });
+      head.addEventListener('pointerleave', function () { cat.style.setProperty('--bx', '0px'); cat.style.setProperty('--by', '0px'); });
+    });
+
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cats.forEach(closeCat); });
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.classList.contains('cat')) setTimeout(function () { openCat(target, true); }, 600);
+
+    if (reduce) return;
+
+    /* ---------- parallax i hero ---------- */
+    var hero = $('#hero'), inner = $('#heroInner'), prog = $('#progress');
+    var layers = $$('.layer', hero);
+    var mx = 0, my = 0, tx = 0, ty = 0, sy = 0, ticking = false, heroH = hero.offsetHeight;
+    function frame() {
+      ticking = false;
+      mx += (tx - mx) * .08; my += (ty - my) * .08;
+      var s = Math.min(sy, heroH * 1.2);
+      layers.forEach(function (l) {
+        var d = parseFloat(l.getAttribute('data-depth')) || 0;
+        l.style.transform = 'translate3d(' + (mx * d * -26).toFixed(2) + 'px,' + (s * d * .55 + my * d * -10).toFixed(2) + 'px,0)';
+      });
+      var f = Math.min(sy / (heroH * .7), 1);
+      inner.style.transform = 'translate3d(0,' + (sy * .22).toFixed(1) + 'px,0)';
+      inner.style.opacity = (1 - f * 1.1).toFixed(3);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0).toFixed(4) + ')';
+      if (Math.abs(tx - mx) > .001 || Math.abs(ty - my) > .001) request();
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', function () { sy = window.scrollY; request(); }, { passive: true });
+    window.addEventListener('resize', function () { heroH = hero.offsetHeight; request(); });
+    if (fine) hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; request();
+    });
+    window.addEventListener('deviceorientation', function (e) {
+      if (e.gamma == null) return;
+      tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 40)); request();
+    }, { passive: true });
+    request();
+
+    /* ---------- snöfall ---------- */
+    var cv = $('#motes'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, flakes = [], visible = true;
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function seed() {
+      flakes = []; var n = Math.round(Math.min(110, Math.max(40, W / 7)));
+      for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.6 + .8, a: Math.random() * 6.28, s: Math.random() * .012 + .003, o: Math.random() * .4 + .4 });
+    }
+    function tick() {
+      if (visible) {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i]; f.a += f.s; f.y += .22 + f.r * .2; f.x += Math.sin(f.a) * .45 + .1;
+          if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; } if (f.x > W + 8) f.x = -8; if (f.x < -8) f.x = W + 8;
+          var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.9);
+          g.addColorStop(0, 'rgba(255,255,255,' + f.o.toFixed(2) + ')'); g.addColorStop(.5, 'rgba(255,255,255,' + (f.o * .45).toFixed(2) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 1.9, 0, 6.283); ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    size(); seed(); tick();
+    window.addEventListener('resize', function () { size(); seed(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+  })();
+  </script>
+</body>
+</html>
